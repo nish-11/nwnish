@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aid Aly | Connecting Donors & NGOs</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --text: #1e293b;
+            --glass: rgba(255, 255, 255, 0.85);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Abstract Subtle Background */
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            background-attachment: fixed;
+            color: var(--text);
+            margin: 0;
+            padding: 15px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Abstract blobs */
+        body::before {
+            content: "";
+            position: fixed;
+            top: -10%; left: -10%;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.2) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Header & Tagline */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1.logo {
+            font-size: 3rem;
+            color: var(--primary);
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        .tagline {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #4b5563;
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px; left: 20px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 8px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #64748b;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover { background: #f1f5f9; transform: translateX(-3px); }
+
+        /* Choice Cards */
+        .selection-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .choice-card {
+            background: white;
+            padding: 50px 20px;
+            border-radius: 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0,0,0,0.03);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+        }
+
+        .choice-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(99, 102, 241, 0.15);
+        }
+
+        .choice-card h3 { margin-bottom: 10px; font-size: 1.4rem; }
+
+        /* Form Elements */
+        .form-container { max-width: 400px; margin: 0 auto; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #475569; font-size: 0.9rem; }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            background: #f8fafc;
+            transition: 0.3s;
+        }
+
+        input:focus { outline: none; border-color: var(--primary); background: white; }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary), #818cf8);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2);
+        }
+
+        /* Stats & Matches */
+        .stat-card {
+            background: linear-gradient(135deg, #ffffff, #f1f5f9);
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .stat-val { font-size: 2rem; font-weight: 800; color: var(--primary); }
+
+        .match-box {
+            background: #fffbeb;
+            border-radius: 24px;
+            padding: 25px;
+        }
+
+        .match-item {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #fef3c7;
+        }
+
+        table { width: 100%; border-collapse: separate; border-spacing: 0 10px; }
+        th { text-align: left; padding: 10px; color: #94a3b8; font-size: 0.8rem; }
+        td { background: white; padding: 15px; border-radius: 10px; border-top: 1px solid #f1f5f9; }
+
+        .hidden { display: none; }
+        .badge { background: var(--secondary); color: white; padding: 6px 12px; border-radius: 50px; border:none; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <button id="backBtn" class="back-btn hidden" onclick="handleNavigationBack()">← Back</button>
+
+    <div class="header">
+        <h1 class="logo">Aid Aly</h1>
+        <div class="tagline">Empowering kindness, bridging the gap</div>
+    </div>
+
+    <!-- VIEW: SELECTION -->
+    <div id="viewSelection">
+        <div class="selection-box">
+            <div class="choice-card" onclick="openAuth('donor')">
+                <h3 style="color:var(--primary)">Donor Portal</h3>
+                <p>Small acts, big impacts.</p>
+            </div>
+            <div class="choice-card" onclick="openAuth('ngo')">
+                <h3 style="color:var(--secondary)">NGO Portal</h3>
+                <p>Find the support you deserve.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW: AUTH -->
+    <div id="viewAuth" class="hidden">
+        <div class="form-container">
+            <h2 id="authTitle" style="text-align: center;">Login</h2>
+            <form onsubmit="handleAuth(event)">
+                <div id="signupFields" class="hidden">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="regName" placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="regPhone" placeholder="10-digit mobile" pattern="[0-9]{10}">
+                    </div>
+                    <div id="ngoFields" class="hidden">
+                        <div class="form-group">
+                            <label>Organisation Address</label>
+                            <textarea id="regAddr" rows="2" placeholder="Street, City, Pincode"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="authEmail" required placeholder="name@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="authPass" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-submit" id="authBtn">Continue</button>
+                <p style="text-align:center; font-size:0.85rem; margin-top:20px;">
+                    <span id="authToggle" style="color:var(--primary); cursor:pointer; font-weight:700;" onclick="toggleAuth()">
+                        Create an account
+                    </span>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- VIEW: DONOR DASHBOARD -->
+    <div id="viewDonorDash" class="hidden">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
+            <div class="stat-card"><div>Total Donated</div><div class="stat-val" id="dStatFunds">₹0</div></div>
+            <div class="stat-card"><div>Items Shared</div><div class="stat-val" id="dStatItems">0</div></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px;">
+            <div>
+                <h3>Make a Donation</h3>
+                <div class="form-group">
+                    <label>Donor Category</label>
+                    <select id="donorType"><option>Individual</option><option>Corporate</option></select>
+                </div>
+                <div class="form-group">
+                    <label>What are you giving?</label>
+                    <div style="background:white; padding:15px; border-radius:15px;">
+                        <label><input type="checkbox" class="give" value="Books" onchange="matchNgos()"> Books</label><br>
+                        <label><input type="checkbox" class="give" value="Clothing" onchange="matchNgos()"> Clothing/Shelter</label><br>
+                        <label><input type="checkbox" class="give" value="Funds" id="chkFunds" onchange="toggleFundUI(); matchNgos();"> Funds (₹)</label>
+                    </div>
+                </div>
+                <div id="fundInput" class="hidden">
+                    <label>Amount (₹)</label>
+                    <input type="number" id="donAmount" placeholder="Enter Amount">
+                </div>
+            </div>
+            <div class="match-box">
+                <h4 style="margin-top:0">NGO Matches</h4>
+                <div id="matchResults"><p style="font-size:0.8rem; opacity:0.6;">Select items to find matches...</p></div>
+            </div>
+        </div>
+        <h3>Transaction History</h3>
+        <table id="donorTable"><thead><tr><th>Date</th><th>NGO Name</th><th>Item</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <!-- VIEW: NGO DASHBOARD -->
+    <div id="viewNgoDash" class="hidden">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
+            <div class="stat-card"><div>Funds Raised</div><div class="stat-val" id="nStatFunds">₹0</div></div>
+            <div class="stat-card"><div>Benefactors</div><div class="stat-val" id="nStatDonors">0</div></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px;">
+            <div style="background:white; padding:20px; border-radius:20px;">
+                <h3>Set Requirements</h3>
+                <textarea id="ngoDesc" rows="3" placeholder="Mission description..." style="margin-bottom:15px;"></textarea>
+                <div class="form-group">
+                    <label><input type="checkbox" class="need" value="Books"> Need Books</label><br>
+                    <label><input type="checkbox" class="need" value="Clothing"> Need Clothing</label><br>
+                    <label><input type="checkbox" class="need" value="Funds"> Need Funds</label>
+                </div>
+                <button class="btn-submit" onclick="updateNgoRequirements()">Update Profile</button>
+            </div>
+            <div>
+                <h3>Incoming Donations</h3>
+                <table id="ngoTable"><thead><tr><th>Donor</th><th>Phone</th><th>Item</th></tr></thead><tbody></tbody></table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let users = JSON.parse(localStorage.getItem('aly_users')) || [];
+    let transactions = JSON.parse(localStorage.getItem('aly_tx')) || [];
+    let currentView = 'selection';
+    let roleState = '';
+    let isSignupMode = false;
+    let loggedInUser = null;
+
+    function setView(viewId) {
+        currentView = viewId;
+        ['viewSelection', 'viewAuth', 'viewDonorDash', 'viewNgoDash'].forEach(v => document.getElementById(v).classList.add('hidden'));
+        document.getElementById(viewId).classList.remove('hidden');
+        document.getElementById('backBtn').classList.toggle('hidden', viewId === 'viewSelection');
+    }
+
+    function handleNavigationBack() {
+        if (currentView === 'viewAuth') setView('viewSelection');
+        else if (currentView.includes('Dash')) { loggedInUser = null; setView('viewSelection'); }
+    }
+
+    function openAuth(role) { roleState = role; isSignupMode = false; updateAuthUI(); setView('viewAuth'); }
+    function toggleAuth() { isSignupMode = !isSignupMode; updateAuthUI(); }
+
+    function updateAuthUI() {
+        document.getElementById('authTitle').innerText = isSignupMode ? 'Create Account' : 'Welcome Back';
+        document.getElementById('signupFields').classList.toggle('hidden', !isSignupMode);
+        document.getElementById('ngoFields').classList.toggle('hidden', !isSignupMode || roleState === 'donor');
+        document.getElementById('authToggle').innerText = isSignupMode ? 'Login instead' : 'Create an account';
+    }
+
+    function handleAuth(e) {
+        e.preventDefault();
+        const email = document.getElementById('authEmail').value.toLowerCase();
+        const pass = document.getElementById('authPass').value;
+        if (isSignupMode) {
+            if (users.find(u => u.email === email)) return alert("Exists!");
+            users.push({ email, pass, name: document.getElementById('regName').value, phone: document.getElementById('regPhone').value, addr: document.getElementById('regAddr').value, role: roleState, needs: [], desc: '' });
+            localStorage.setItem('aly_users', JSON.stringify(users));
+            toggleAuth();
+        } else {
+            const user = users.find(u => u.email === email && u.pass === pass && u.role === roleState);
+            if (user) { loggedInUser = user; setView(roleState === 'donor' ? 'viewDonorDash' : 'viewNgoDash'); refreshData(); }
+            else alert("Error");
+        }
+    }
+
+    function toggleFundUI() { document.getElementById('fundInput').classList.toggle('hidden', !document.getElementById('chkFunds').checked); }
+
+    function matchNgos() {
+        const giving = Array.from(document.querySelectorAll('.give:checked')).map(c => c.value);
+        const res = document.getElementById('matchResults');
+        res.innerHTML = "";
+        const matches = users.filter(u => u.role === 'ngo' && u.needs.some(n => giving.includes(n)));
+        if (!matches.length) res.innerHTML = "No matches found.";
+        else matches.forEach(ngo => {
+            res.innerHTML += `<div class="match-item"><span>${ngo.name}</span><button class="badge" onclick="submitDonation('${ngo.email}')">Donate</button></div>`;
+        });
+    }
+
+    function submitDonation(ngoEmail) {
+        const ngo = users.find(u => u.email === ngoEmail);
+        transactions.push({ date: new Date().toLocaleDateString(), dEmail: loggedInUser.email, dName: loggedInUser.name, dPhone: loggedInUser.phone, nEmail: ngo.email, nName: ngo.name, itemStr: Array.from(document.querySelectorAll('.give:checked')).map(c => c.value).join(", "), cash: parseInt(document.getElementById('donAmount').value) || 0 });
+        localStorage.setItem('aly_tx', JSON.stringify(transactions));
+        refreshData();
+        alert("Done!");
+    }
+
+    function updateNgoRequirements() {
+        const idx = users.findIndex(u => u.email === loggedInUser.email);
+        users[idx].needs = Array.from(document.querySelectorAll('.need:checked')).map(c => c.value);
+        users[idx].desc = document.getElementById('ngoDesc').value;
+        localStorage.setItem('aly_users', JSON.stringify(users));
+        alert("Updated!");
+    }
+
+    function refreshData() {
+        if (loggedInUser.role === 'donor') {
+            const myHistory = transactions.filter(t => t.dEmail === loggedInUser.email);
+            document.getElementById('dStatFunds').innerText = "₹" + myHistory.reduce((s, t) => s + t.cash, 0);
+            document.getElementById('dStatItems').innerText = myHistory.length;
+            document.getElementById('donorTable').querySelector('tbody').innerHTML = myHistory.map(t => `<tr><td>${t.date}</td><td>${t.nName}</td><td>${t.itemStr}</td></tr>`).join('');
+        } else {
+            const myRx = transactions.filter(t => t.nEmail === loggedInUser.email);
+            document.getElementById('nStatFunds').innerText = "₹" + myRx.reduce((s, t) => s + t.cash, 0);
+            document.getElementById('nStatDonors').innerText = myRx.length;
+            document.getElementById('ngoTable').querySelector('tbody').innerHTML = myRx.map(t => `<tr><td>${t.dName}</td><td>${t.dPhone}</td><td>${t.itemStr}</td></tr>`).join('');
+        }
+    }
+</script>
+
+</body>
+</html>
